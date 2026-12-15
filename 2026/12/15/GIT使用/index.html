@@ -19,20 +19,24 @@
   <meta name="author" content="John Doe">
   <meta name="keywords" content="">
   
-    <meta property="og:type" content="article">
-<meta property="og:title" content="工具">
+    <meta name="description" content="1. Git 的工作流程1工作区 ── git add ──&gt; 暂存区 ── git commit ──&gt; 本地仓库 ── git push ──&gt; 远程仓库   工作区保存正在编辑的文件。 暂存区记录下一次提交要包含的内容。 本地仓库保存提交历史，断网也能提交。 远程仓库用于同步和共享提交。  git add 只暂存执行时的文件内容。之后又修改了文件，想一起提交就需要再次执行">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Git 常用命令与基本原理">
 <meta property="og:url" content="https://tyhzz.github.io/tyhzz/2026/12/15/GIT%E4%BD%BF%E7%94%A8/index.html">
 <meta property="og:site_name" content="土豆">
+<meta property="og:description" content="1. Git 的工作流程1工作区 ── git add ──&gt; 暂存区 ── git commit ──&gt; 本地仓库 ── git push ──&gt; 远程仓库   工作区保存正在编辑的文件。 暂存区记录下一次提交要包含的内容。 本地仓库保存提交历史，断网也能提交。 远程仓库用于同步和共享提交。  git add 只暂存执行时的文件内容。之后又修改了文件，想一起提交就需要再次执行">
 <meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://tyhzz.github.io/tyhzz/tyhzz/img/git-demo-push.png">
 <meta property="article:published_time" content="2026-12-15T14:31:36.877Z">
-<meta property="article:modified_time" content="2026-12-15T15:45:21.174Z">
+<meta property="article:modified_time" content="2026-12-15T16:40:24.481Z">
 <meta property="article:author" content="John Doe">
-<meta property="article:tag" content="GIT使用">
+<meta property="article:tag" content="Git">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tyhzz.github.io/tyhzz/tyhzz/img/git-demo-push.png">
   
   
   
-  <title>工具 - 土豆</title>
+  <title>Git 常用命令与基本原理 - 土豆</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -210,7 +214,7 @@
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
-            <span id="subtitle" data-typed-text="工具"></span>
+            <span id="subtitle" data-typed-text="Git 常用命令与基本原理"></span>
           
         </div>
 
@@ -233,7 +237,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          0 字
+          2.3k 字
         
       </span>
     
@@ -244,7 +248,7 @@
         
         
         
-          1 分钟
+          20 分钟
         
       </span>
     
@@ -281,12 +285,104 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">工具</h1>
+            <h1 id="seo-header">Git 常用命令与基本原理</h1>
             
             
               <div class="markdown-body">
                 
-                
+                <h2 id="1-Git-的工作流程"><a href="#1-Git-的工作流程" class="headerlink" title="1. Git 的工作流程"></a>1. Git 的工作流程</h2><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs text">工作区 ── git add ──&gt; 暂存区 ── git commit ──&gt; 本地仓库 ── git push ──&gt; 远程仓库<br></code></pre></td></tr></table></figure>
+
+<ul>
+<li><strong>工作区</strong>保存正在编辑的文件。</li>
+<li><strong>暂存区</strong>记录下一次提交要包含的内容。</li>
+<li><strong>本地仓库</strong>保存提交历史，断网也能提交。</li>
+<li><strong>远程仓库</strong>用于同步和共享提交。</li>
+</ul>
+<p><code>git add</code> 只暂存执行时的文件内容。之后又修改了文件，想一起提交就需要再次执行 <code>git add</code>。</p>
+<span id="more"></span>
+
+<h2 id="2-配置与创建仓库"><a href="#2-配置与创建仓库" class="headerlink" title="2. 配置与创建仓库"></a>2. 配置与创建仓库</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs bash">git config --global user.name <span class="hljs-string">&quot;你的名字&quot;</span><br>git config --global user.email <span class="hljs-string">&quot;you@example.com&quot;</span><br></code></pre></td></tr></table></figure>
+
+<p>姓名和邮箱用于标识提交者。<code>--global</code> 对当前用户生效，在仓库内改用 <code>--local</code> 可单独配置该仓库。</p>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th>命令</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>在当前目录新建仓库，初始分支为 main</td>
+<td><code>git init -b main</code></td>
+</tr>
+<tr>
+<td>从远程仓库克隆已有项目</td>
+<td><code>git clone &lt;仓库地址&gt;</code></td>
+</tr>
+<tr>
+<td>查看远程仓库地址</td>
+<td><code>git remote -v</code></td>
+</tr>
+<tr>
+<td>为本地新仓库关联远程仓库</td>
+<td><code>git remote add origin &lt;仓库地址&gt;</code></td>
+</tr>
+</tbody></table>
+<p><code>origin</code> 是远程仓库的简称。通过 <code>git clone</code> 克隆的项目通常已有 origin。</p>
+<h2 id="3-查看修改与提交"><a href="#3-查看修改与提交" class="headerlink" title="3. 查看修改与提交"></a>3. 查看修改与提交</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs bash">git status                    <span class="hljs-comment"># 查看文件状态</span><br>git diff                      <span class="hljs-comment"># 查看已跟踪文件中尚未暂存的修改</span><br>git add notes.md              <span class="hljs-comment"># 暂存指定文件</span><br>git diff --staged             <span class="hljs-comment"># 查看本次将要提交的修改</span><br>git commit -m <span class="hljs-string">&quot;补充 Git 笔记&quot;</span>  <span class="hljs-comment"># 提交暂存区内容</span><br>git <span class="hljs-built_in">log</span> --oneline -5          <span class="hljs-comment"># 查看最近 5 次提交</span><br></code></pre></td></tr></table></figure>
+
+<p>想暂存当前目录及其子目录中的全部改动，用 <code>git add .</code>。只想提交文件中的部分改动，用 <code>git add -p notes.md</code> 逐块选择。</p>
+<h2 id="4-同步远程仓库"><a href="#4-同步远程仓库" class="headerlink" title="4. 同步远程仓库"></a>4. 同步远程仓库</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs bash">git push -u origin main   <span class="hljs-comment"># 首次推送本地 main，并建立上游关联</span><br>git push                  <span class="hljs-comment"># 推送后续提交</span><br>git fetch origin          <span class="hljs-comment"># 获取远程更新，不合并到当前分支</span><br>git pull --ff-only        <span class="hljs-comment"># 获取更新，仅在可以快进时更新当前分支</span><br></code></pre></td></tr></table></figure>
+
+<p>如果本地和远程各自有了新提交，分支就会分叉。此时 <code>git pull --ff-only</code> 会停止，可以用 <code>git log --oneline --graph --all</code> 查看分叉情况。</p>
+<h2 id="5-分支与合并"><a href="#5-分支与合并" class="headerlink" title="5. 分支与合并"></a>5. 分支与合并</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs bash">git switch -c feature     <span class="hljs-comment"># 创建并切换到 feature 分支</span><br><span class="hljs-comment"># 修改文件并提交后，再执行下面的命令</span><br>git switch main           <span class="hljs-comment"># 切回 main</span><br>git merge feature         <span class="hljs-comment"># 将 feature 合并到当前分支 main</span><br>git branch -d feature     <span class="hljs-comment"># 删除已合并的本地分支</span><br></code></pre></td></tr></table></figure>
+
+<p><strong>合并方向由当前分支决定。</strong> 如果合并时发生冲突，用 <code>git status</code> 找到冲突文件，编辑并删除冲突标记，再执行 <code>git add &lt;文件名&gt;</code> 和 <code>git merge --continue</code>。要取消本次合并，用 <code>git merge --abort</code>。</p>
+<h2 id="6-撤销修改"><a href="#6-撤销修改" class="headerlink" title="6. 撤销修改"></a>6. 撤销修改</h2><p><code>HEAD</code> 通常指向当前分支的最新提交。</p>
+<table>
+<thead>
+<tr>
+<th>目的</th>
+<th>命令</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>取消暂存</td>
+<td><code>git restore --staged notes.md</code></td>
+<td>保留工作区修改</td>
+</tr>
+<tr>
+<td>放弃未暂存的修改</td>
+<td><code>git restore notes.md</code></td>
+<td>用暂存区版本覆盖工作区文件，未暂存的修改会丢失</td>
+</tr>
+<tr>
+<td>撤回最近一次尚未推送的普通提交</td>
+<td><code>git reset --soft HEAD~1</code></td>
+<td>分支回退一次，保留暂存区和工作区内容</td>
+</tr>
+<tr>
+<td>抵消已推送的普通提交</td>
+<td><code>git revert &lt;提交ID&gt;</code></td>
+<td>新建一次反向提交，保留原有历史</td>
+</tr>
+</tbody></table>
+<h2 id="7-实例：用-Git-把本地项目上传到-GitHub"><a href="#7-实例：用-Git-把本地项目上传到-GitHub" class="headerlink" title="7. 实例：用 Git 把本地项目上传到 GitHub"></a>7. 实例：用 Git 把本地项目上传到 GitHub</h2><p>以在 Windows 的 Git Bash 中上传一个只有 README.md 的新项目为例。假设已设置 Git 提交者信息，并已在 GitHub 绑定 SSH 公钥。</p>
+<h3 id="第一步：在-GitHub-创建空仓库"><a href="#第一步：在-GitHub-创建空仓库" class="headerlink" title="第一步：在 GitHub 创建空仓库"></a>第一步：在 GitHub 创建空仓库</h3><p>打开 <a target="_blank" rel="noopener" href="https://github.com/new">新建仓库页面</a>，仓库名填写 <code>git-demo</code>，不添加 README、.gitignore 或许可证，点击 <strong>Create repository</strong>。在 <strong>SSH</strong> 选项下复制仓库地址。</p>
+<h3 id="第二步：在本地创建项目并提交"><a href="#第二步：在本地创建项目并提交" class="headerlink" title="第二步：在本地创建项目并提交"></a>第二步：在本地创建项目并提交</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-built_in">cd</span> ~<br><span class="hljs-built_in">mkdir</span> git-demo<br><span class="hljs-built_in">cd</span> git-demo<br>git init -b main<br><span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;# git-demo&quot;</span> &gt; README.md<br>git status --short<br>git add README.md<br>git status --short<br>git commit -m <span class="hljs-string">&quot;Add README&quot;</span><br></code></pre></td></tr></table></figure>
+
+<p>两次查看状态时，<code>?? README.md</code> 表示文件尚未被跟踪，<code>A  README.md</code> 表示新文件已经暂存。执行 commit 后，版本保存在本地。</p>
+<h3 id="第三步：关联-GitHub-并推送"><a href="#第三步：关联-GitHub-并推送" class="headerlink" title="第三步：关联 GitHub 并推送"></a>第三步：关联 GitHub 并推送</h3><p>将第一行的地址换成刚才复制的 SSH 地址。</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs bash">git remote add origin git@github.com:YOUR_NAME/git-demo.git<br>git remote -v<br>git push -u origin main<br>git status -sb<br></code></pre></td></tr></table></figure>
+
+<p>下图是实际运行记录。演示用本地的 <code>../remote.git</code> 模拟远程仓库，上传到 GitHub 时，<code>To</code> 后面会显示 GitHub 仓库地址。</p>
+<p><img src="/tyhzz/tyhzz/img/git-demo-push.png" srcset="/tyhzz/img/loading.gif" lazyload alt="Git 实操记录：暂存 README、首次提交并推送 main 分支"></p>
+<p>首次推送时，<code>[new branch] main -&gt; main</code> 表示远程已创建 main 分支。刷新 GitHub 仓库页面，选择 main，确认能看到 README.md 和提交记录 <code>Add README</code>。</p>
+<h3 id="第四步：修改后再次上传"><a href="#第四步：修改后再次上传" class="headerlink" title="第四步：修改后再次上传"></a>第四步：修改后再次上传</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;My first Git project&quot;</span> &gt;&gt; README.md<br>git diff<br>git add README.md<br>git commit -m <span class="hljs-string">&quot;Update README&quot;</span><br>git push<br></code></pre></td></tr></table></figure>
+
+<p>首次推送时已用 <code>-u</code> 关联远程分支，后续在 main 上直接执行 <code>git push</code> 即可。</p>
+
                 
               </div>
             
@@ -319,7 +415,7 @@
     <div class="post-meta">
       <i class="iconfont icon-tags"></i>
       
-        <a href="/tyhzz/tags/GIT%E4%BD%BF%E7%94%A8/" class="print-no-link">#GIT使用</a>
+        <a href="/tyhzz/tags/Git/" class="print-no-link">#Git</a>
       
     </div>
   
@@ -331,7 +427,7 @@
 
   <div class="license-box my-3">
     <div class="license-title">
-      <div>工具</div>
+      <div>Git 常用命令与基本原理</div>
       <div>https://tyhzz.github.io/tyhzz/2026/12/15/GIT使用/</div>
     </div>
     <div class="license-meta">
